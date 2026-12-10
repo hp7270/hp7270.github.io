@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>[Yashavant T Sawant] | Lead .NET Developer</title>
-<meta name="description" content="Lead .NET developer with 18+ years building enterprise systems in financial services, healthcare and the public sector. C#, ASP.NET Core, Angular, Azure.">
+<title>[YOUR NAME] | Lead .NET Developer</title>
+<meta name="description" content="Lead .NET developer with 18+ years modernizing enterprise systems in finance, healthcare and the public sector. C#, ASP.NET Core, Angular, Azure, and AI-assisted engineering with Claude.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='black'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='%2358a6ff' font-family='monospace'>C#</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -96,13 +96,65 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
   .p{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caret{animation:none}}
+
+/* ---- motion + depth ---- */
+.progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--blue),var(--purple));z-index:20}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:560px;height:560px;background:radial-gradient(circle,rgba(88,166,255,.16),rgba(163,113,247,.08) 45%,transparent 70%);filter:blur(10px);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(-60px,40px) scale(1.1)}}
+.hero .wrap{position:relative}
+.live{font:500 18px var(--mono);color:var(--muted);margin:0 0 22px;min-height:1.7em}
+.live b{color:var(--green);font-weight:500}
+.card{position:relative;overflow:hidden;transition:border-color .2s}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--x,50%) var(--y,0),rgba(88,166,255,.12),transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover{border-color:#2f3a4a}
+.card:hover::after{opacity:1}
+html.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+html.js .rv.in{opacity:1;transform:none}
+
+/* about */
+h2.big{font:700 clamp(28px,4.4vw,42px)/1.12 var(--sans);letter-spacing:-.025em;max-width:20ch;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:6px 0 40px}
+.stat b{display:block;font:700 38px/1.1 var(--sans);letter-spacing:-.03em;background:linear-gradient(90deg,var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--muted);font-size:14px}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{font:500 14px var(--sans);color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 18px;cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.tabs button:hover{color:var(--text)}
+.tabs button[aria-selected="true"]{color:#000;background:var(--blue);border-color:var(--blue)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px 24px}
+.panel[hidden]{display:none}
+.panel h3{font:700 22px/1.25 var(--sans);letter-spacing:-.01em;margin-bottom:6px}
+.panel>p{color:var(--muted);max-width:66ch;margin-bottom:22px}
+.mig{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px 0;border-top:1px solid var(--line)}
+.chip{font:13px var(--mono);padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:#0e1218;color:#c9d1d9}
+.chip.old{color:var(--orange);border-color:#3a2a17}
+.chip.new{color:var(--green);border-color:#1f4a2a}
+.arrow{flex:0 0 46px;height:2px;border-radius:2px;background:linear-gradient(90deg,#1c2128 0%,var(--blue) 50%,#1c2128 100%);background-size:200% 100%;animation:flow 2.2s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+.mig p{flex-basis:100%;color:#c9d1d9;font-size:15px;margin-top:2px}
+.mig p b{color:var(--text);font-weight:600}
+@media (max-width:820px){.arrow{flex:0 0 28px}}
+@media (prefers-reduced-motion:reduce){.hero::before,.arrow{animation:none}}
+
+.wide{grid-column:1/-1}
+.wide p{color:var(--muted);font-size:14.5px;margin:12px 0 0;max-width:70ch}
+.ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-top:22px}
+.ai-grid .card h3{font:600 16px var(--sans);margin-bottom:6px}
+.ai-grid .card p{color:var(--muted);font-size:14.5px}
+.rules{margin-top:22px;padding:20px 22px;border:1px solid var(--line);border-left:3px solid var(--purple);border-radius:8px;background:var(--panel)}
+.rules h3{font:600 16px var(--sans);margin-bottom:8px}
+.rules ul{padding-left:18px;color:#c9d1d9;font-size:15px}
+.rules li{margin:4px 0}
 </style>
 </head>
 <body>
+<div class="progress" id="progress"></div>
 <header>
   <div class="wrap"><nav aria-label="Primary">
-    <a class="brand" href="#top">[Yashavant T Sawant]<span>.dev</span></a>
+    <a class="brand" href="#top">[YOUR NAME]<span>.dev</span></a>
     <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#ai">AI</a></li>
       <li><a href="#stack">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -115,12 +167,13 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
 <main id="top">
 <section class="hero"><div class="wrap hero-grid">
   <div>
-    <h1>I build and modernize enterprise .NET systems.</h1>
-    <p class="role">Lead .NET developer with 18+ years in financial services, healthcare and the public sector. I work across ASP.NET Core, Angular and Azure, and I lead teams doing it.</p>
+    <h1>I turn legacy systems into modern .NET platforms.</h1>
+    <p class="live" aria-live="off">&gt; <b id="rot"></b><span class="caret"></span></p>
+    <p class="role">Lead .NET developer with 18+ years in financial services, healthcare and the public sector. I reverse engineer old code, rebuild it on current technology, and lead the teams who ship it.</p>
     <div class="btns">
       <a class="btn primary" href="#projects">See projects</a>
       <a class="btn" href="https://github.com/hp7270">GitHub profile</a>
-      <a class="btn" href="[https://www.linkedin.com/in/yashavant-sawant/]">LinkedIn</a>
+      <a class="btn" href="[LINKEDIN_URL]">LinkedIn</a>
     </div>
   </div>
   <div class="term" aria-label="Summary written as C# code">
@@ -135,19 +188,93 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
   <span class="k">public string</span>[] Focus   = [<span class="s">"ASP.NET Core"</span>,
                       <span class="s">"Angular"</span>, <span class="s">"Azure"</span>,
                       <span class="s">"Distributed systems"</span>];
+  <span class="k">public string</span>[] Migrated = [<span class="s">"Legacy system to WPF"</span>,
+                      <span class="s">".NET Framework to .NET Core"</span>,
+                      <span class="s">"ASMX to Web API"</span>];
   <span class="c">// open to new conversations</span><span class="caret"></span>
 }</code></pre>
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <h2>About</h2>
-  <p class="lead">I modernize legacy platforms (ASMX, WCF, VB6) into secure, observable, cloud-ready services. I care about clean architecture, database performance, reliable messaging, and teams that ship with good tests and code review.</p>
-  <div class="facts">
-    <span><b>18+</b> years in enterprise software</span>
-    <span><b>5</b> offshore developers led</span>
-    <span><b>25%</b> fewer service failures (State of Wisconsin)</span>
-    <span><b>85%+</b> unit test coverage (DealerBuilt)</span>
+<section id="about"><div class="wrap">
+  <h2 class="big rv">Legacy systems are where I do my best work.</h2>
+  <p class="lead rv">I take systems that nobody wants to touch, work out what they really do, and rebuild them on current technology without losing the business rules that kept them running. Two migrations show how I work.</p>
+
+  <div class="stats">
+    <div class="card stat rv"><b data-count="18" data-suffix="+">18+</b><span>years in enterprise software</span></div>
+    <div class="card stat rv"><b data-count="25" data-suffix="%">25%</b><span>fewer service failures, State of Wisconsin</span></div>
+    <div class="card stat rv"><b data-count="80" data-suffix="%">80%</b><span>less processing time through automation</span></div>
+    <div class="card stat rv"><b data-count="85" data-suffix="%+">85%+</b><span>unit test coverage on DealerBuilt work</span></div>
+  </div>
+
+  <div class="rv">
+    <div class="tabs" role="tablist" aria-label="Migration case studies">
+      <button role="tab" id="tab-cs" aria-controls="case-cs" aria-selected="true">Credit Suisse</button>
+      <button role="tab" id="tab-wi" aria-controls="case-wi" aria-selected="false" tabindex="-1">State of Wisconsin</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="case-cs" aria-labelledby="tab-cs">
+      <h3>From a decades-old codebase to a modern WPF application</h3>
+      <p>A core financial application was still running on legacy code written decades earlier. I reverse engineered that code base to recover how it really worked, then rebuilt it on current technology.</p>
+      <div class="mig">
+        <span class="chip old">Decades-old legacy system</span><span class="arrow"></span>
+        <span class="chip">Reverse engineered code and business rules</span><span class="arrow"></span>
+        <span class="chip new">WPF + MVVM on .NET</span>
+        <p><b>Around it:</b> distributed services and messaging integrations, IBM MQ modernization, Azure Key Vault for secrets, role-based authorization, and SWIFT messaging integrations. I also led architecture discussions, code reviews and CI/CD.</p>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="case-wi" aria-labelledby="tab-wi" hidden>
+      <h3>Taking .NET Framework applications to the cloud era</h3>
+      <p>At the State of Wisconsin I moved aging applications onto .NET Core and added the infrastructure to scale them.</p>
+      <div class="mig">
+        <span class="chip old">.NET Framework</span><span class="arrow"></span><span class="chip new">.NET Core</span>
+      </div>
+      <div class="mig">
+        <span class="chip old">ASMX calls to IBM content management</span><span class="arrow"></span><span class="chip new">Web API with double-hop credential handling</span>
+        <p>I rewrote the IBM content management calls from ASMX services into Web API, and made the user's credentials carry through to the downstream system (the double-hop problem).</p>
+      </div>
+      <div class="mig">
+        <span class="chip old">Repeated heavy lookups</span><span class="arrow"></span><span class="chip new">Redis cache</span>
+      </div>
+      <div class="mig">
+        <span class="chip">Azure Service Bus</span><span class="arrow"></span><span class="chip">Service Bus-triggered Azure Function</span><span class="arrow"></span><span class="chip new">Scales with the workload</span>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="ai"><div class="wrap">
+  <h2 class="big rv">Engineering in the AI era, with a human in charge.</h2>
+  <p class="lead rv">I use AI assistants across design, coding, review and documentation, and I know where they save time and where they need supervision. Here is how I work with them.</p>
+
+  <div class="rv">
+    <div class="mig" style="border-top:0;padding-top:0">
+      <span class="chip">Write a clear prompt</span><span class="arrow"></span>
+      <span class="chip">Claude Code in VS Code</span><span class="arrow"></span>
+      <span class="chip">Review every diff</span><span class="arrow"></span>
+      <span class="chip">Run the tests</span><span class="arrow"></span>
+      <span class="chip new">Commit</span>
+    </div>
+  </div>
+
+  <div class="ai-grid">
+    <div class="card rv"><h3>Prompt engineering</h3><p>Prompts with clear context, constraints, examples and an expected output format, refined until the results are repeatable for code, tests and documentation.</p></div>
+    <div class="card rv"><h3>Claude and Claude Code</h3><p>Using Claude in chat for design and analysis, and Claude Code to hand coding tasks to an agent that reads the repository, edits several files and runs commands, including from inside Visual Studio Code.</p></div>
+    <div class="card rv"><h3>GitHub Copilot</h3><p>Inline completions and chat in the IDE for everyday .NET and Angular work, such as boilerplate, refactors and unit test scaffolding.</p></div>
+    <div class="card rv"><h3>NotebookLM</h3><p>Loading specs, design documents and meeting notes as sources, then asking questions and building summaries grounded in those materials.</p></div>
+    <div class="card rv"><h3>Connectors and agents</h3><p>Connecting LLMs to tools and data through connectors, and designing agent workflows where a model plans steps and calls tools to complete them.</p></div>
+    <div class="card rv"><h3>Working across LLMs</h3><p>Picking the right model for the job, and connecting more than one LLM in a workflow when a single model is not the best fit.</p></div>
+  </div>
+
+  <div class="rules rv">
+    <h3>My rules for AI-assisted code</h3>
+    <ul>
+      <li>I review every change before it is committed. The accountability stays with me.</li>
+      <li>Secrets, customer data and employer code never go into a prompt.</li>
+      <li>Tests are the guardrail: generated code ships only when it passes them.</li>
+      <li>AI speeds up the routine work so more time goes to architecture and design.</li>
+    </ul>
   </div>
 </div></section>
 
@@ -155,6 +282,9 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
   <h2>Skills</h2>
   <p class="lead">What I use day to day, grouped by the job it does.</p>
   <div class="stack">
+    <div class="card wide rv"><h3>UI component suites</h3>
+      <div class="tags"><span>Infragistics</span><span>Kendo UI</span><span>Telerik</span><span>DevExpress</span><span>Syncfusion</span></div>
+      <p>Extensive hands-on experience with commercial control libraries: data grids, charts, schedulers and form controls for enterprise web and desktop applications.</p></div>
     <div class="card"><h3>Languages</h3><div class="tags"><span>C#</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span></div></div>
     <div class="card"><h3>.NET and backend</h3><div class="tags"><span>.NET Framework to .NET 10</span><span>ASP.NET Core</span><span>Web API</span><span>EF Core</span><span>Dapper</span><span>LINQ</span></div></div>
     <div class="card"><h3>Frontend</h3><div class="tags"><span>Angular</span><span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>jQuery</span></div></div>
@@ -164,6 +294,7 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
     <div class="card"><h3>Messaging</h3><div class="tags"><span>IBM MQ</span><span>RabbitMQ</span><span>Kafka</span><span>Azure Service Bus</span></div></div>
     <div class="card"><h3>Data</h3><div class="tags"><span>SQL Server</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span><span>Sybase</span><span>Oracle</span></div></div>
     <div class="card"><h3>Security</h3><div class="tags"><span>OAuth 2.0</span><span>OpenID Connect</span><span>JWT</span><span>RBAC</span><span>Okta</span><span>CodeQL</span></div></div>
+    <div class="card"><h3>AI tools</h3><div class="tags"><span>Claude</span><span>Claude Code</span><span>GitHub Copilot</span><span>NotebookLM</span><span>Prompt engineering</span><span>Agents</span><span>Connectors</span></div></div>
     <div class="card"><h3>Observability and testing</h3><div class="tags"><span>OpenTelemetry</span><span>Application Insights</span><span>Serilog</span><span>xUnit</span><span>NUnit</span><span>Moq</span></div></div>
   </div>
 </div></section>
@@ -196,12 +327,15 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
   <div class="tl">
     <div class="job"><h3>Lead .NET Developer / Senior Full Stack Developer</h3><div class="meta">State of Wisconsin · Sep 2023 to present</div>
       <ul><li>Build and maintain enterprise applications in C#, ASP.NET Core, EF Core, Angular and Telerik Kendo UI.</li>
-      <li>Modernize legacy ASMX and WCF services into REST APIs.</li>
+      <li>Migrated .NET Framework applications to .NET Core and modernized legacy ASMX and WCF services into REST APIs.</li>
+      <li>Rewrote IBM content management calls from ASMX to Web API, with double-hop credential handling.</li>
+      <li>Added Redis caching, and Azure Functions triggered by Azure Service Bus to handle scaling.</li>
       <li>Implement Okta, OpenID Connect, OAuth 2.0, JWT and RBAC.</li>
       <li>Add OpenTelemetry, retries, circuit breakers and rate limiting, cutting service failures by 25%.</li>
       <li>Build cloud-ready solutions on Azure App Services, Functions, Storage, Service Bus and Key Vault.</li></ul></div>
     <div class="job"><h3>Senior Software Developer / Consultant</h3><div class="meta">Credit Suisse, North Carolina · Mar 2018 to Aug 2023</div>
-      <ul><li>Built financial applications with .NET Core, WPF/MVVM, Web API, Angular, MongoDB and microservices.</li>
+      <ul><li>Migrated a decades-old legacy system to WPF, reverse engineering the old code base to modern technology.</li>
+      <li>Built financial applications with .NET Core, WPF/MVVM, Web API, Angular, MongoDB and microservices.</li>
       <li>Designed asynchronous messaging integrations and modernized IBM MQ platforms.</li>
       <li>Tuned Sybase databases and built integrations supporting SWIFT messaging standards.</li>
       <li>Led architecture discussions, code reviews, CI/CD automation and Agile delivery.</li></ul></div>
@@ -232,13 +366,78 @@ footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-s
   <h2>Contact</h2>
   <p class="lead">I'm interested in enterprise architecture, .NET modernization and technical leadership roles.</p>
   <div class="links">
-    <a class="btn primary" href="mailto:[yashsawant18@gmail.com]">Email me</a>
-    <a class="btn" href="[https://www.linkedin.com/in/yashavant-sawant/]">LinkedIn</a>
+    <a class="btn primary" href="mailto:[EMAIL]">Email me</a>
+    <a class="btn" href="[LINKEDIN_URL]">LinkedIn</a>
     <a class="btn" href="https://github.com/hp7270">GitHub</a>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">© 2026 [YOUR NAME]. Built with plain HTML and CSS.</div></footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce) document.documentElement.classList.add('js');
+
+  // scroll progress
+  var bar=document.getElementById('progress');
+  function prog(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%';}
+  addEventListener('scroll',prog,{passive:true});prog();
+
+  // reveal on scroll
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+    rv.forEach(function(el){io.observe(el)});
+  } else { rv.forEach(function(el){el.classList.add('in')}); }
+
+  // counters
+  function count(el){
+    var to=+el.dataset.count,suf=el.dataset.suffix||'',t0=null,d=1300;
+    function step(t){t0=t0||t;var p=Math.min((t-t0)/d,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e)+(p<1?'':suf);if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  }
+  var cs=document.querySelectorAll('[data-count]');
+  if('IntersectionObserver' in window && !reduce){
+    var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);co.unobserve(e.target);}})},{threshold:.6});
+    cs.forEach(function(el){el.textContent='0';co.observe(el)});
+  }
+
+  // card spotlight
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px');});
+  });
+
+  // tabs
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function select(t){
+    tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});
+    t.focus();
+  }
+  tabs.forEach(function(b,i){
+    b.addEventListener('click',function(){select(b)});
+    b.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight')select(tabs[(i+1)%tabs.length]);
+      if(e.key==='ArrowLeft')select(tabs[(i-1+tabs.length)%tabs.length]);
+    });
+  });
+
+  // rotating headline
+  var words=['migrating legacy code to WPF','.NET Framework to .NET Core','ASMX to Web API','Redis caching for speed','Service Bus + Azure Functions to scale','Claude Code in VS Code','Kendo, Telerik, DevExpress UIs'];
+  var el=document.getElementById('rot');
+  if(reduce){el.textContent=words[0];}
+  else{
+    var w=0,c=0,del=false;
+    (function tick(){
+      var cur=words[w];
+      el.textContent=cur.slice(0,c);
+      if(!del&&c===cur.length){del=true;return setTimeout(tick,1700);}
+      if(del&&c===0){del=false;w=(w+1)%words.length;return setTimeout(tick,350);}
+      c+=del?-1:1;setTimeout(tick,del?22:48);
+    })();
+  }
+})();
+</script>
 </body>
 </html>
