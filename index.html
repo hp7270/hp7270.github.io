@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>[Yashavant T Sawant] | Lead .NET Developer</title>
+<title>Yashavant T Sawant | Lead .NET Developer</title>
 <meta name="description" content="Lead .NET developer with 18+ years modernizing enterprise systems in finance, healthcare and the public sector. C#, ASP.NET Core, Angular, Azure, and AI-assisted engineering with Claude.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='black'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='%2358a6ff' font-family='monospace'>C#</text></svg>">
@@ -145,29 +145,76 @@ h2.big{font:700 clamp(28px,4.4vw,42px)/1.12 var(--sans);letter-spacing:-.025em;m
 .rules h3{font:600 16px var(--sans);margin-bottom:8px}
 .rules ul{padding-left:18px;color:#c9d1d9;font-size:15px}
 .rules li{margin:4px 0}
+
+/* ===== flashy layer ===== */
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+.orb{position:fixed;left:0;top:0;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;transition:opacity .4s;background:radial-gradient(circle,rgba(88,166,255,.13),rgba(163,113,247,.07) 40%,transparent 70%);will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 70% 70% at 60% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 70% at 60% 40%,#000 20%,transparent 75%);pointer-events:none}
+.shine{background:linear-gradient(100deg,var(--blue),var(--purple),var(--cyan),var(--blue));background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-240% 0}}
+.term{border:1px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,conic-gradient(from var(--a),var(--blue),var(--purple),var(--cyan),var(--blue)) border-box;animation:spin 7s linear infinite}
+@keyframes spin{to{--a:360deg}}
+.btn.primary{box-shadow:0 0 0 0 rgba(88,166,255,.5);animation:ping 2.6s ease-out infinite}
+@keyframes ping{70%,100%{box-shadow:0 0 0 14px rgba(88,166,255,0)}}
+h2.big::after{content:"";display:block;height:3px;width:0;margin-top:14px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--purple));transition:width .9s .2s ease}
+h2.big.in::after{width:84px}
+.ticker{overflow:hidden;margin-top:56px;border-block:1px solid var(--line);background:rgba(0,0,0,.55);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;gap:34px;padding:14px 0;animation:tick 48s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+.track span{font:13.5px var(--mono);color:var(--muted);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.track span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);box-shadow:0 0 8px var(--blue)}
+.track span:nth-child(3n)::before{background:var(--purple);box-shadow:0 0 8px var(--purple)}
+.track span:nth-child(3n+1)::before{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+@keyframes tick{to{transform:translateX(-50%)}}
+.job:first-child::before{animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(88,166,255,.6)}100%{box-shadow:0 0 0 12px rgba(88,166,255,0)}}
+.accents{display:flex;gap:8px;align-items:center;margin-left:14px}
+.accents button{width:14px;height:14px;border-radius:50%;border:2px solid #000;background:var(--c);box-shadow:0 0 0 1px #30363d;cursor:pointer;padding:0;transition:transform .15s}
+.accents button:hover{transform:scale(1.25)}
+.accents button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--c)}
+.tags span{transition:color .15s,border-color .15s,transform .15s}
+.tags span:hover{color:#fff;border-color:var(--blue);transform:translateY(-2px)}
+@media (max-width:820px){.accents{display:none}}
+@media (prefers-reduced-motion:reduce){.shine,.term,.btn.primary,.track,.job:first-child::before,.orb{animation:none}.orb{display:none}#bg{display:none}}
+
+.kql{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kql .term-bar{border-bottom:1px solid var(--line)}
+.kql pre{padding:16px 18px;font:13px/1.7 var(--mono);overflow-x:auto;color:#c9d1d9}
+.kql p{padding:0 18px 16px;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="orb" id="orb" aria-hidden="true"></div>
 <div class="progress" id="progress"></div>
 <header>
   <div class="wrap"><nav aria-label="Primary">
-    <a class="brand" href="#top">[Yashavant T Sawant]<span>.dev</span></a>
+    <a class="brand" href="#top">Yashavant T Sawant<span>.dev</span></a>
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#ai">AI</a></li>
+      <li><a href="#observability">Observability</a></li>
       <li><a href="#stack">Skills</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#awards">Awards</a></li>
+      <li><a href="#awards">Credentials</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
+    <div class="accents" role="group" aria-label="Accent color">
+      <button style="--c:#58a6ff" data-a="#58a6ff,#a371f7,#39c5cf" aria-label="Blue accent" aria-pressed="true"></button>
+      <button style="--c:#3fb950" data-a="#3fb950,#39c5cf,#7ee787" aria-label="Green accent" aria-pressed="false"></button>
+      <button style="--c:#ffa657" data-a="#ffa657,#ff7b72,#f2cc60" aria-label="Orange accent" aria-pressed="false"></button>
+      <button style="--c:#ff7bd5" data-a="#ff7bd5,#a371f7,#58a6ff" aria-label="Pink accent" aria-pressed="false"></button>
+    </div>
   </nav></div>
 </header>
 
 <main id="top">
 <section class="hero"><div class="wrap hero-grid">
   <div>
-    <h1>I turn legacy systems into modern .NET platforms.</h1>
+    <h1>I turn legacy systems into <span class="shine">modern .NET platforms.</span></h1>
     <p class="live" aria-live="off">&gt; <b id="rot"></b><span class="caret"></span></p>
     <p class="role">Lead .NET developer with 18+ years in financial services, healthcare and the public sector. I reverse engineer old code, rebuild it on current technology, and lead the teams who ship it.</p>
     <div class="btns">
@@ -196,6 +243,8 @@ h2.big{font:700 clamp(28px,4.4vw,42px)/1.12 var(--sans);letter-spacing:-.025em;m
   </div>
 </div></section>
 
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
 <section id="about"><div class="wrap">
   <h2 class="big rv">Legacy systems are where I do my best work.</h2>
   <p class="lead rv">I take systems that nobody wants to touch, work out what they really do, and rebuild them on current technology without losing the business rules that kept them running. Two migrations show how I work.</p>
@@ -222,6 +271,14 @@ h2.big{font:700 clamp(28px,4.4vw,42px)/1.12 var(--sans);letter-spacing:-.025em;m
         <span class="chip new">WPF + MVVM on .NET</span>
         <p><b>Around it:</b> distributed services and messaging integrations, IBM MQ modernization, Azure Key Vault for secrets, role-based authorization, and SWIFT messaging integrations. I also led architecture discussions, code reviews and CI/CD.</p>
       </div>
+      <div class="mig">
+        <span class="chip">Control-M</span><span class="arrow"></span><span class="chip new">Scheduled enterprise batch workloads</span>
+        <p>I managed the scheduling of enterprise workloads in <b>Control-M</b>, so jobs ran in the right order and on time.</p>
+      </div>
+      <div class="mig">
+        <span class="chip">Microservices + Web API</span><span class="arrow"></span><span class="chip new">MongoDB</span>
+        <p>I worked with <b>MongoDB</b> as the document database alongside the .NET Core microservices and Web API layer.</p>
+      </div>
     </div>
 
     <div class="panel" role="tabpanel" id="case-wi" aria-labelledby="tab-wi" hidden>
@@ -239,6 +296,18 @@ h2.big{font:700 clamp(28px,4.4vw,42px)/1.12 var(--sans);letter-spacing:-.025em;m
       </div>
       <div class="mig">
         <span class="chip">Azure Service Bus</span><span class="arrow"></span><span class="chip">Service Bus-triggered Azure Function</span><span class="arrow"></span><span class="chip new">Scales with the workload</span>
+      </div>
+      <div class="mig">
+        <span class="chip old">Failing downstream services</span><span class="arrow"></span><span class="chip new">Retry policies + circuit breakers</span>
+        <p>I implemented <b>circuit breakers</b> and retry policies so that a struggling dependency fails fast instead of dragging the whole application down with it.</p>
+      </div>
+      <div class="mig">
+        <span class="chip old">Unbounded request volume</span><span class="arrow"></span><span class="chip new">Rate limiting</span>
+        <p>I added <b>rate limiting</b> to protect services from traffic spikes, and paired it with OpenTelemetry tracing to see where failures start. Together this work contributed to a 25% reduction in service failures.</p>
+      </div>
+      <div class="mig">
+        <span class="chip old">Per-app sign-in logic</span><span class="arrow"></span><span class="chip new">Okta + OpenID Connect</span>
+        <p>I implemented sign-in and access control with <b>Okta</b> using OpenID Connect and OAuth 2.0, JWT validation in the APIs, and role-based authorization (RBAC).</p>
       </div>
     </div>
   </div>
@@ -278,6 +347,51 @@ h2.big{font:700 clamp(28px,4.4vw,42px)/1.12 var(--sans);letter-spacing:-.025em;m
   </div>
 </div></section>
 
+<section id="observability"><div class="wrap">
+  <h2 class="big rv">If I can't see it, I can't run it.</h2>
+  <p class="lead rv">I treat logs, traces and metrics as part of the feature, not an afterthought. At the State of Wisconsin I added OpenTelemetry tracing alongside retries, circuit breakers and rate limiting. Here is the approach I follow and the tooling I am building out in a portfolio project.</p>
+
+  <div class="rv">
+    <div class="mig" style="border-top:0;padding-top:0">
+      <span class="chip">App: ILogger + Serilog + OpenTelemetry</span><span class="arrow"></span>
+      <span class="chip">.NET Aspire dashboard (local)</span><span class="arrow"></span>
+      <span class="chip new">Azure Monitor + Application Insights (cloud)</span><span class="arrow"></span>
+      <span class="chip">KQL queries and alerts</span>
+    </div>
+  </div>
+
+  <div class="ai-grid">
+    <div class="card rv"><h3>Structured logging</h3><p>Logs written as structured events with a correlation ID on every entry, sensible log levels, and no secrets or personal data in the output.</p></div>
+    <div class="card rv"><h3>Distributed tracing</h3><p>OpenTelemetry traces that follow a request across APIs and messaging, so the slow or failing hop is obvious instead of guessed.</p></div>
+    <div class="card rv"><h3>Metrics and health</h3><p>Request rate, latency percentiles and failure rate per service, plus liveness and readiness endpoints for orchestrators and load balancers.</p></div>
+    <div class="card rv"><h3>.NET Aspire <small style="color:var(--muted);font-weight:400">· portfolio project</small></h3><p>An AppHost that starts services and their dependencies together, and a shared service-defaults project that wires OpenTelemetry and health checks. The Aspire dashboard shows logs, traces and metrics in one place while developing.</p></div>
+    <div class="card rv"><h3>Azure Monitor and Application Insights</h3><p>Exporting OpenTelemetry data to Application Insights with the Azure Monitor distro, then using the application map, failures and performance views to investigate production issues.</p></div>
+    <div class="card rv"><h3>Alerts and dashboards</h3><p>Alert rules on symptoms users feel (error rate, latency) rather than low-level causes, with workbooks and dashboards per service.</p></div>
+  </div>
+
+  <div class="kql rv">
+    <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp;Application Insights logs · KQL</div>
+<pre><code><span class="c">// failure rate per service, in 5-minute buckets</span>
+requests
+| <span class="k">where</span> timestamp &gt; ago(<span class="n">1h</span>)
+| <span class="k">summarize</span> total = count(), failed = countif(success == <span class="k">false</span>)
+    <span class="k">by</span> bin(timestamp, <span class="n">5m</span>), cloud_RoleName
+| <span class="k">extend</span> failureRate = <span class="n">100.0</span> * failed / total
+| <span class="k">order by</span> timestamp <span class="k">desc</span></code></pre>
+    <p>Example of the kind of query I use to turn raw telemetry into something an alert can watch.</p>
+  </div>
+
+  <div class="rules rv">
+    <h3>Observability checklist I apply to new services</h3>
+    <ul>
+      <li>A correlation ID is created at the edge and travels through every log, trace and message.</li>
+      <li>One shared setup (such as Aspire service defaults) so every service emits telemetry the same way.</li>
+      <li>Sampling and log levels are tuned to control cost without losing failures.</li>
+      <li>Health checks, dashboards and at least one alert exist before the first release.</li>
+    </ul>
+  </div>
+</div></section>
+
 <section id="stack"><div class="wrap">
   <h2>Skills</h2>
   <p class="lead">What I use day to day, grouped by the job it does.</p>
@@ -288,14 +402,14 @@ h2.big{font:700 clamp(28px,4.4vw,42px)/1.12 var(--sans);letter-spacing:-.025em;m
     <div class="card"><h3>Languages</h3><div class="tags"><span>C#</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span></div></div>
     <div class="card"><h3>.NET and backend</h3><div class="tags"><span>.NET Framework to .NET 10</span><span>ASP.NET Core</span><span>Web API</span><span>EF Core</span><span>Dapper</span><span>LINQ</span></div></div>
     <div class="card"><h3>Frontend</h3><div class="tags"><span>Angular</span><span>HTML5</span><span>CSS3</span><span>Bootstrap</span><span>jQuery</span></div></div>
-    <div class="card"><h3>Architecture</h3><div class="tags"><span>Microservices</span><span>Event-driven</span><span>CQRS</span><span>Clean Architecture</span><span>SOLID</span><span>N-tier</span></div></div>
+    <div class="card"><h3>Architecture</h3><div class="tags"><span>Microservices</span><span>Event-driven</span><span>CQRS</span><span>Clean Architecture</span><span>SOLID</span><span>N-tier</span><span>Circuit breaker</span><span>Rate limiting</span><span>Retry policies</span></div></div>
     <div class="card"><h3>Cloud and DevOps</h3><div class="tags"><span>Azure App Services</span><span>Functions</span><span>Service Bus</span><span>Key Vault</span><span>Docker</span></div></div>
-    <div class="card"><h3>CI/CD</h3><div class="tags"><span>GitHub Actions</span><span>Azure DevOps</span><span>Jenkins</span><span>TeamCity</span><span>GitLab</span></div></div>
+    <div class="card"><h3>CI/CD</h3><div class="tags"><span>GitHub Actions</span><span>Azure DevOps</span><span>Jenkins</span><span>TeamCity</span><span>GitLab</span><span>Control-M</span></div></div>
     <div class="card"><h3>Messaging</h3><div class="tags"><span>IBM MQ</span><span>RabbitMQ</span><span>Kafka</span><span>Azure Service Bus</span></div></div>
     <div class="card"><h3>Data</h3><div class="tags"><span>SQL Server</span><span>PostgreSQL</span><span>MongoDB</span><span>Redis</span><span>Sybase</span><span>Oracle</span></div></div>
     <div class="card"><h3>Security</h3><div class="tags"><span>OAuth 2.0</span><span>OpenID Connect</span><span>JWT</span><span>RBAC</span><span>Okta</span><span>CodeQL</span></div></div>
     <div class="card"><h3>AI tools</h3><div class="tags"><span>Claude</span><span>Claude Code</span><span>GitHub Copilot</span><span>NotebookLM</span><span>Prompt engineering</span><span>Agents</span><span>Connectors</span></div></div>
-    <div class="card"><h3>Observability and testing</h3><div class="tags"><span>OpenTelemetry</span><span>Application Insights</span><span>Serilog</span><span>xUnit</span><span>NUnit</span><span>Moq</span></div></div>
+    <div class="card"><h3>Observability and testing</h3><div class="tags"><span>OpenTelemetry</span><span>Azure Monitor</span><span>Application Insights</span><span>Serilog</span><span>xUnit</span><span>NUnit</span><span>Moq</span></div></div>
   </div>
 </div></section>
 
@@ -314,7 +428,7 @@ h2.big{font:700 clamp(28px,4.4vw,42px)/1.12 var(--sans);letter-spacing:-.025em;m
     <div class="card p"><h3>dotnet-distributed-messaging</h3><span class="status">planned</span>
       <p>Dead-letter handling, retry strategies and idempotent consumers across brokers.</p></div>
     <div class="card p"><h3>dotnet-observability-starter</h3><span class="status">planned</span>
-      <p>OpenTelemetry tracing, Prometheus metrics, Grafana dashboards, Serilog.</p></div>
+      <p>.NET Aspire AppHost and service defaults, OpenTelemetry, Serilog, the Aspire dashboard locally and Application Insights in Azure, with health checks and sample KQL alerts.</p></div>
     <div class="card p"><h3>dotnet-identity-security</h3><span class="status">planned</span>
       <p>OAuth 2.0, OpenID Connect and policy-based authorization.</p></div>
   </div>
@@ -331,14 +445,16 @@ h2.big{font:700 clamp(28px,4.4vw,42px)/1.12 var(--sans);letter-spacing:-.025em;m
       <li>Rewrote IBM content management calls from ASMX to Web API, with double-hop credential handling.</li>
       <li>Added Redis caching, and Azure Functions triggered by Azure Service Bus to handle scaling.</li>
       <li>Implement Okta, OpenID Connect, OAuth 2.0, JWT and RBAC.</li>
-      <li>Add OpenTelemetry, retries, circuit breakers and rate limiting, cutting service failures by 25%.</li>
+      <li>Implement circuit breakers, retry policies and rate limiting with OpenTelemetry tracing, cutting service failures by 25%.</li>
+      <li>Secure applications with Okta, OpenID Connect, OAuth 2.0, JWT and RBAC.</li>
       <li>Build cloud-ready solutions on Azure App Services, Functions, Storage, Service Bus and Key Vault.</li></ul></div>
     <div class="job"><h3>Senior Software Developer / Consultant</h3><div class="meta">Credit Suisse, North Carolina · Mar 2018 to Aug 2023</div>
       <ul><li>Migrated a decades-old legacy system to WPF, reverse engineering the old code base to modern technology.</li>
       <li>Built financial applications with .NET Core, WPF/MVVM, Web API, Angular, MongoDB and microservices.</li>
       <li>Designed asynchronous messaging integrations and modernized IBM MQ platforms.</li>
       <li>Tuned Sybase databases and built integrations supporting SWIFT messaging standards.</li>
-      <li>Led architecture discussions, code reviews, CI/CD automation and Agile delivery.</li></ul></div>
+      <li>Led architecture discussions, code reviews, CI/CD automation and Agile delivery.</li>
+      <li>Scheduled and managed enterprise batch workloads with Control-M; worked with MongoDB in the microservices stack.</li></ul></div>
     <div class="job"><h3>Programmer Analyst / Lead Programmer</h3><div class="meta">Infinite Computing Systems, client DealerBuilt · Aug 2015 to Mar 2018</div>
       <ul><li>Improved application responsiveness by 30% and PostgreSQL query execution by 35%.</li>
       <li>Reduced code duplication by 40% with shared class libraries.</li>
@@ -355,10 +471,23 @@ h2.big{font:700 clamp(28px,4.4vw,42px)/1.12 var(--sans);letter-spacing:-.025em;m
 </div></section>
 
 <section id="awards"><div class="wrap">
-  <h2>Awards</h2>
+  <h2 class="big rv">Recognition, training and certifications.</h2>
+  <p class="lead rv">Awards for delivery, plus formal Microsoft training and certifications.</p>
+
   <div class="awards">
-    <div class="card"><strong>Hi-Flyer Award</strong><span>Infinite Computing Systems</span></div>
-    <div class="card"><strong>HHEPM Implementation Award</strong><span>Pfizer</span></div>
+    <div class="card rv"><strong>Hi-Flyer Award</strong><span>Infinite Computing Systems</span></div>
+    <div class="card rv"><strong>HHEPM Implementation Award</strong><span>Pfizer</span></div>
+  </div>
+
+  <div class="stack" style="margin-top:14px">
+    <div class="card wide rv"><h3>Professional training</h3>
+      <p>Completed training in developing enterprise applications using the .NET Framework, SharePoint, MVC and Oracle SQL.</p></div>
+    <div class="card rv"><h3>Microsoft Dynamics CRM 2016</h3>
+      <div class="tags"><span>Sales</span><span>Customization and Configuration</span><span>Online Deployment</span></div></div>
+    <div class="card rv"><h3>Microsoft Project</h3>
+      <div class="tags"><span>Project 2010: Managing Projects</span><span>Project Server 2010: Configuring</span></div></div>
+    <div class="card rv"><h3>Microsoft SharePoint</h3>
+      <div class="tags"><span>SharePoint 2010: Configuring</span></div></div>
   </div>
 </div></section>
 
@@ -366,14 +495,14 @@ h2.big{font:700 clamp(28px,4.4vw,42px)/1.12 var(--sans);letter-spacing:-.025em;m
   <h2>Contact</h2>
   <p class="lead">I'm interested in enterprise architecture, .NET modernization and technical leadership roles.</p>
   <div class="links">
-    <a class="btn primary" href="mailto:[yashsawant18@gmaillcom]">Email me</a>
+    <a class="btn primary" href="mailto:yashsawant18@gmail.com">Email me</a>
     <a class="btn" href="https://www.linkedin.com/in/yashavant-sawant/">LinkedIn</a>
     <a class="btn" href="https://github.com/hp7270">GitHub</a>
   </div>
 </div></section>
 </main>
 
-<footer><div class="wrap">© 2026 [Yashavant T Sawant]. Built with plain HTML and CSS.</div></footer>
+<footer><div class="wrap">© 2026 Yashavant T Sawant. Built with plain HTML and CSS.</div></footer>
 
 <script>
 (function(){
@@ -437,6 +566,82 @@ h2.big{font:700 clamp(28px,4.4vw,42px)/1.12 var(--sans);letter-spacing:-.025em;m
       c+=del?-1:1;setTimeout(tick,del?22:48);
     })();
   }
+})();
+</script>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var rgb=[88,166,255];
+  function hex2rgb(h){h=h.replace('#','');return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];}
+
+  // accent picker (remembered if storage is available)
+  var root=document.documentElement,btns=[].slice.call(document.querySelectorAll('.accents button'));
+  function setAccent(b){
+    var a=b.dataset.a.split(',');
+    root.style.setProperty('--blue',a[0]);root.style.setProperty('--purple',a[1]);root.style.setProperty('--cyan',a[2]);
+    rgb=hex2rgb(a[0]);
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    try{localStorage.setItem('accent',btns.indexOf(b))}catch(e){}
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){setAccent(b)})});
+  try{var i=localStorage.getItem('accent');if(i!==null&&btns[i])setAccent(btns[i]);}catch(e){}
+
+  // tech ticker
+  var items=['C#','.NET 10','ASP.NET Core','Angular','Azure Functions','Service Bus','Microservices','WPF','Redis','MongoDB','SQL Server','Okta','OpenTelemetry','Application Insights','Azure Monitor','Control-M','Docker','Claude Code','GitHub Copilot','NotebookLM','Kendo UI','Telerik','DevExpress','Infragistics','Syncfusion'];
+  var tr=document.getElementById('track');
+  if(tr){var h='';for(var k=0;k<2;k++)items.forEach(function(t){h+='<span>'+t+'</span>'});tr.innerHTML=h;}
+
+  if(reduce) return;
+
+  // cursor glow orb
+  var orb=document.getElementById('orb');
+  if(fine&&orb){
+    addEventListener('pointermove',function(e){orb.style.opacity=1;orb.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';},{passive:true});
+    document.addEventListener('pointerleave',function(){orb.style.opacity=0});
+  }
+
+  // 3D tilt on cards
+  if(fine){
+    document.querySelectorAll('.card:not(.wide)').forEach(function(c){
+      c.addEventListener('pointermove',function(e){
+        var r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+        c.style.transition='transform .1s';
+        c.style.transform='perspective(700px) rotateX('+(-py*7).toFixed(2)+'deg) rotateY('+(px*9).toFixed(2)+'deg) translateY(-3px)';
+      });
+      c.addEventListener('pointerleave',function(){c.style.transition='transform .5s ease';c.style.transform='';});
+    });
+  }
+
+  // particle network background
+  var cv=document.getElementById('bg');if(!cv)return;
+  var x=cv.getContext('2d'),w=0,hh=0,pts=[],m={x:-999,y:-999};
+  function size(){
+    var d=Math.min(devicePixelRatio||1,2);w=innerWidth;hh=innerHeight;
+    cv.width=w*d;cv.height=hh*d;x.setTransform(d,0,0,d,0,0);
+    var n=Math.min(80,Math.floor(w*hh/17000));
+    pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*w,y:Math.random()*hh,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28});
+  }
+  addEventListener('resize',size);size();
+  addEventListener('pointermove',function(e){m.x=e.clientX;m.y=e.clientY},{passive:true});
+  function frame(){
+    x.clearRect(0,0,w,hh);
+    var c=rgb.join(',');
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i];p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>hh)p.vy*=-1;
+      x.fillStyle='rgba('+c+',.55)';x.beginPath();x.arc(p.x,p.y,1.3,0,6.283);x.fill();
+      for(var j=i+1;j<pts.length;j++){
+        var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
+        if(d<12000){x.strokeStyle='rgba('+c+','+(0.16*(1-d/12000)).toFixed(3)+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();}
+      }
+      var mx=p.x-m.x,my=p.y-m.y,md=mx*mx+my*my;
+      if(md<25000){x.strokeStyle='rgba('+c+','+(0.5*(1-md/25000)).toFixed(3)+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(m.x,m.y);x.stroke();}
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
 })();
 </script>
 </body>
